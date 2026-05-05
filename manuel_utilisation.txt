@@ -1,0 +1,64 @@
+MANUEL D'UTILISATION - APPLICATION DE CLASSIFICATION DES CHANTS D'OISEAUX
+
+1) OBJECTIF
+Cette application predit l'espece d'un oiseau a partir d'un fichier audio
+(.ogg, .wav, .mp3) en utilisant un pipeline de Machine Learning / Deep Learning.
+
+2) PREREQUIS
+- Python 3.10+ (Anaconda recommande)
+- Jupyter Notebook
+- Bibliotheques:
+  numpy, pandas, scikit-learn, librosa, noisereduce,
+  tensorflow/keras, matplotlib, seaborn, tqdm, gradio
+
+3) INSTALLATION
+Dans une cellule Jupyter:
+
+import sys
+!{sys.executable} -m pip install -U numpy pandas scikit-learn librosa noisereduce tensorflow matplotlib seaborn tqdm gradio
+
+4) LANCEMENT DU PROJET
+1. Ouvrir le fichier: bird_classification.ipynb
+2. Executer les cellules dans l'ordre:
+   - chargement des donnees
+   - pretraitement audio
+   - extraction des caracteristiques
+   - separation train/validation/test
+   - entrainement CNN + extraction des features profondes
+   - entrainement KNN/SVM/Random Forest
+3. Lancer l'interface:
+   demo.launch(share=False)
+4. Ouvrir l'URL locale affichee (exemple: http://127.0.0.1:7860)
+
+5) UTILISATION DE L'INTERFACE
+1. Cliquer sur "Importer un audio"
+2. Choisir un modele (Random Forest, SVM ou KNN)
+3. Cliquer sur "Lancer la prediction"
+4. Lire le resultat:
+   - espece predite
+   - top-3 probabilites (si disponible)
+
+6) ENTREES / SORTIES
+- Entree: un fichier audio d'oiseau
+- Sortie: espece predite + niveau de confiance
+
+7) PROBLEMES FREQUENTS
+- Erreur: ModuleNotFoundError: gradio
+  Solution:
+  import sys
+  !{sys.executable} -m pip install -U gradio
+
+- Erreur: X et y non definies
+  Solution: executer d'abord la cellule d'extraction des caracteristiques.
+
+- Performances faibles
+  Solution: ameliorer le nettoyage audio et re-entrainer les modeles.
+
+8) LIMITES
+- Le modele peut se tromper sur des audios tres bruites.
+- Certaines especes proches peuvent etre confondues.
+
+9) AUTEUR(S)
+- Groupe: EL Mardi Mohamed - Arraoui Abderrahmane - Ouattassi Ayoub
+- Encadrant: Kharroubi Jamal
+- Annee universitaire: 2025/2026
